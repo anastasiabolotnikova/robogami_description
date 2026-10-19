@@ -13,7 +13,7 @@ Also install `qhull` for generating convex collision shapes:
 
 ```sudo apt install qhull-bin```
 
-The [URDF generating script](src/generate_robot_description.py) needs a few Python packages, only required if you intend to (re)generate the URDF (e.g. for a [custom Robogami description](#generate-custom-robogami-description)):
+The [URDF generating script](src/generate_robot_description.py) needs a few Python packages, only required if you intend to (re)generate the URDF (e.g. for a [custom Robogami description](src/README.md#generate-custom-robogami-description)):
 
 ```pip install -r src/requirements.txt```
 
@@ -52,6 +52,23 @@ sudo apt install ros-jazzy-joint-state-publisher-gui
 ros2 launch robogami_description show_urdf.py
 ```
 
+To view one of the [three motor variants](src/README.md#three-motor-variants) instead of the default baseline
+URDF, pass `variant:=B` (big), `variant:=M` (medium) or `variant:=S` (small) -- this overrides
+`urdf_file`:
+
+```
+ros2 launch robogami_description show_urdf.py variant:=S
+```
+
+The joint sliders start in the same closed-chain stance `mc_robogami` uses for that model. Pass
+`leg_angle:=<degrees>` to start with `l1`/`l2`/`l3` at that angle instead; the rest of the chain is
+solved so it stays closed, with the top hexagon level and centered (its height follows from the
+angle). Angles that would push a joint past its URDF limit are rejected:
+
+```
+ros2 launch robogami_description show_urdf.py variant:=S leg_angle:=45
+```
+
 In RViz `Displays` panel make sure that `Fixed Frame` is set to `base`. Add `RobotModel` to the list of RViz `Displays` and set its `Description Topic` to `/robot_description`.
 
 ![rviz](doc/rviz.png)
@@ -61,13 +78,3 @@ In RViz `Displays` panel make sure that `Fixed Frame` is set to `base`. Add `Rob
 Install a robot module [mc_robogami](https://github.com/anastasiabolotnikova/mc_robogami)
 
 This will allow to use this robot description within an mc_rtc controller, such as [robogami_controller](https://github.com/anastasiabolotnikova/robogami_controller)
-
-## Generate custom Robogami description
-
-To control a Robogami module with dimensions different from the ones indicated in the [robogami_config_baseline.yaml](etc/robogami_config_baseline.yaml), follow these steps:
-
-1. Specify your Robogami module dimensions in the [robogami_config_custom.yaml](etc/robogami_config_custom.yaml)
-1. Run the [URDF generating script](src/generate_robot_description.py) 
-`python3 generate_robot_description.py ../etc/robogami_config_custom.yaml`
-1. Rebuild ROS2 workspace to install new robot description `colcon build`
-1. (Recommended) See how it worked out: `ros2 launch robogami_description show_urdf.py urdf_file:=$(ros2 pkg prefix robogami_description)/share/robogami_description/urdf/robogami_custom.urdf`

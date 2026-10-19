@@ -1,0 +1,41 @@
+hexagon_side: 0.065 #m
+hexagon_hole_diameter: 0.03 #m
+
+base_hexagon_thickness: 0.003 #m
+top_hexagon_thickness: 0.0013 #m
+leg_thickness: 0.0016 #m
+
+leg_length: 0.059 #m
+leg_width: 0.049 #m
+leg_side_length: 0.0385 #m
+
+leg_plate_length: 0.040 #m
+leg_plate_width: 0.060 #m
+leg_plate_thickness: 0.003 #m
+
+top_leg_plate_length: 0.0311 #m
+top_leg_plate_width: 0.075 #m
+top_leg_plate_widest_at: 0.02197 #m
+top_leg_plate_side_angle: 30 #deg
+top_leg_plate_cutout_radius: 0.025 #m
+top_leg_plate_cutout_chord: 0.0433 #m,
+
+density: 1.0418 #g/cm^3 - legs and hexagon density for automatic mass computation
+density_increase_percent: 10 #% - mass error correction (unmoddeled components like screws)
+
+motor_mass: 65 #g
+motor_weight_extra: 7 #g - extra motor mass (5g cables + 2g screws)
+motor_torque_limit: 1.9 #Nm
+motor_speed_limit: 4.0 #rad/s - ~60% of loaded speed (no-load 7.3304), see README
+motor_width: 0.0285 #m
+motor_height: 0.0465 #m
+motor_depth: 0.034 #m
+
+motor_shift: -0.004 #m
+top_leg_attachment_inward_shift: 0.004 #m
+
+leg_rotation_axis_inward_shift: 0.012 #m, from the motor's outer edge
+leg_rotation_axis_downward_shift: 0.015 #m, from the motor box's own top face
+
+unactuated_joint_torque_limit: 1 #Nm, unactuated joint limit
+unactuated_joint_speed_limit: 8 #rad/s - 2x motor_speed_limit, see README

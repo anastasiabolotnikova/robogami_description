@@ -19,14 +19,14 @@
 	<material name="Gray">
 		<color rgba="0.1 0.1 0.1 0.7"/>
 	</material>
-	<material name="Red">
-		<color rgba="1 0 0 1.0"/>
+	<material name="LegRed">
+		<color rgba="0.7 0.15 0.15 1"/>
 	</material>
-	<material name="Green">
-		<color rgba="0 1 0 1.0"/>
+	<material name="LegGreen">
+		<color rgba="0.15 0.55 0.15 1"/>
 	</material>
-	<material name="Blue">
-		<color rgba="0 0 1 1.0"/>
+	<material name="LegBlue">
+		<color rgba="0.15 0.25 0.7 1"/>
 	</material>
 
 	<!-- Base hexagon link -->
@@ -44,6 +44,54 @@
 			<material name="Gray"/>
 		</visual>
 	</link>
+
+	<link name="baseLeg1EdgeLine">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_base_edge_line.stl"/>
+			</geometry>
+			<material name="LegRed"/>
+		</visual>
+	</link>
+
+	<joint name="baseLeg1EdgeLine_joint" type="fixed">
+		<parent link="base"/>
+		<child link="baseLeg1EdgeLine"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="baseLeg2EdgeLine">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_base_edge_line.stl"/>
+			</geometry>
+			<material name="LegGreen"/>
+		</visual>
+	</link>
+
+	<joint name="baseLeg2EdgeLine_joint" type="fixed">
+		<parent link="base"/>
+		<child link="baseLeg2EdgeLine"/>
+		<origin rpy="0 0 2.0943951023931953" xyz="0 0 0"/>
+	</joint>
+
+	<link name="baseLeg3EdgeLine">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_base_edge_line.stl"/>
+			</geometry>
+			<material name="LegBlue"/>
+		</visual>
+	</link>
+
+	<joint name="baseLeg3EdgeLine_joint" type="fixed">
+		<parent link="base"/>
+		<child link="baseLeg3EdgeLine"/>
+		<origin rpy="0 0 -2.0943951023931953" xyz="0 0 0"/>
+	</joint>
 
 	<!-- Legs lower links -->
 	<link name="leg1">
@@ -327,13 +375,6 @@
 
 	<!-- Corner collision shapes -->
 	<link name="leg1lowerLeftConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Red"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -348,13 +389,6 @@
 	</joint>
 
 	<link name="leg1lowerRightConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Red"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -369,13 +403,6 @@
 	</joint>
 
 	<link name="leg1topLeftConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Red"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -390,13 +417,6 @@
 	</joint>
 
 	<link name="leg1topRightConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Red"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -411,13 +431,6 @@
 	</joint>
 
 	<link name="leg2lowerLeftConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Green"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -432,13 +445,6 @@
 	</joint>
 
 	<link name="leg2lowerRightConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Green"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -453,13 +459,6 @@
 	</joint>
 
 	<link name="leg2topLeftConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Green"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -474,13 +473,6 @@
 	</joint>
 
 	<link name="leg2topRightConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Green"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -495,13 +487,6 @@
 	</joint>
 
 	<link name="leg3lowerLeftConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Blue"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -516,13 +501,6 @@
 	</joint>
 
 	<link name="leg3lowerRightConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Blue"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -537,13 +515,6 @@
 	</joint>
 
 	<link name="leg3topLeftConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Blue"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>
@@ -558,13 +529,6 @@
 	</joint>
 
 	<link name="leg3topRightConner">
-		<visual>
-			<geometry>
-				<sphere radius="0.001"/>
-			</geometry>
-
-			<material name="Blue"/>
-		</visual>
 		<collision>
 			<geometry>
 				<sphere radius="0.001"/>

@@ -1,0 +1,856 @@
+<?xml version="1.0" ?>
+<!-- Generated from config file: ../etc/robogami_config_small.yaml
+	hexagon_side=0.065
+	hexagon_hole_diameter=0.03
+	base_hexagon_thickness=0.003
+	top_hexagon_thickness=0.0013
+	leg_thickness=0.0016
+	leg_length=0.059
+	leg_width=0.049
+	leg_side_length=0.0385
+	leg_plate_length=0.04
+	leg_plate_width=0.06
+	leg_plate_thickness=0.003
+	top_leg_plate_length=0.0311
+	top_leg_plate_width=0.075
+	top_leg_plate_widest_at=0.02197
+	top_leg_plate_side_angle=30
+	top_leg_plate_cutout_radius=0.025
+	top_leg_plate_cutout_chord=0.0433
+	density=1.0418
+	density_increase_percent=10
+	motor_mass=23
+	motor_weight_extra=7
+	motor_torque_limit=0.92
+	motor_speed_limit=3.5
+	motor_width=0.02
+	motor_height=0.034
+	motor_depth=0.026
+	motor_shift=0.004
+	top_leg_attachment_inward_shift=0.004
+	leg_rotation_axis_inward_shift=0.0094
+	leg_rotation_axis_downward_shift=0.00975
+	unactuated_joint_torque_limit=1
+	unactuated_joint_speed_limit=7
+-->
+<robot name="Robogami" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+	<!-- Materials -->
+	<material name="Gray">
+		<color rgba="0.1 0.1 0.1 0.7"/>
+	</material>
+	<material name="OrangeTransparent">
+		<color rgba="1 0.5 0 0.5"/>
+	</material>
+	<material name="LegRed">
+		<color rgba="0.7 0.15 0.15 1"/>
+	</material>
+	<material name="LegGreen">
+		<color rgba="0.15 0.55 0.15 1"/>
+	</material>
+	<material name="LegBlue">
+		<color rgba="0.15 0.25 0.7 1"/>
+	</material>
+
+	<!-- Base hexagon link (thickness: 0.003 m) -->
+	<link name="base">
+		<inertial>
+			<mass value="0.035314624147148865" />
+			<origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+			<inertia ixx="3.3107718468802986e-05" ixy="-8.581353798849576e-15" ixz="-0.0" iyy="3.310771785568348e-05" iyz="-0.0" izz="6.616246438413627e-05"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_base.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<!-- Motor boxes (W x H x D = 0.02 x 0.034 x 0.026 m, mass 0.03 kg each, from datasheet) -->
+	<link name="motor1">
+		<inertial>
+			<mass value="0.030000001678429755" />
+			<origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+			<inertia ixx="2.690000158269088e-06" ixy="-0.0" ixz="-0.0" iyy="3.890000538881014e-06" iyz="-0.0" izz="4.580000732614704e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_motor.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="motor1_joint" type="fixed">
+		<parent link="base"/>
+		<child link="motor1"/>
+		<origin rpy="0 0 0.0" xyz="-0.035291651245988515 0.0 0.0115"/>
+	</joint>
+
+	<link name="motor1EdgeLine">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_motor_edge_line.stl"/>
+			</geometry>
+			<material name="LegRed"/>
+		</visual>
+	</link>
+
+	<joint name="motor1EdgeLine_joint" type="fixed">
+		<parent link="motor1"/>
+		<child link="motor1EdgeLine"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="motor2">
+		<inertial>
+			<mass value="0.030000001678429755" />
+			<origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+			<inertia ixx="2.690000158269088e-06" ixy="-0.0" ixz="-0.0" iyy="3.890000538881014e-06" iyz="-0.0" izz="4.580000732614704e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_motor.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="motor2_joint" type="fixed">
+		<parent link="base"/>
+		<child link="motor2"/>
+		<origin rpy="0 0 2.0943951023931953" xyz="0.017645825622994257 -0.030563466520526793 0.0115"/>
+	</joint>
+
+	<link name="motor2EdgeLine">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_motor_edge_line.stl"/>
+			</geometry>
+			<material name="LegGreen"/>
+		</visual>
+	</link>
+
+	<joint name="motor2EdgeLine_joint" type="fixed">
+		<parent link="motor2"/>
+		<child link="motor2EdgeLine"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="motor3">
+		<inertial>
+			<mass value="0.030000001678429755" />
+			<origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+			<inertia ixx="2.690000158269088e-06" ixy="-0.0" ixz="-0.0" iyy="3.890000538881014e-06" iyz="-0.0" izz="4.580000732614704e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_motor.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="motor3_joint" type="fixed">
+		<parent link="base"/>
+		<child link="motor3"/>
+		<origin rpy="0 0 -2.0943951023931953" xyz="0.017645825622994257 0.030563466520526793 0.0115"/>
+	</joint>
+
+	<link name="motor3EdgeLine">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_motor_edge_line.stl"/>
+			</geometry>
+			<material name="LegBlue"/>
+		</visual>
+	</link>
+
+	<joint name="motor3EdgeLine_joint" type="fixed">
+		<parent link="motor3"/>
+		<child link="motor3EdgeLine"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<!-- Legs lower links -->
+	<link name="leg1">
+		<inertial>
+			<mass value="0.004379935099987052" />
+			<origin rpy="0 0 0" xyz="-0.024734187335146138 0.0 0.0"/>
+			<inertia ixx="7.851570949168792e-07" ixy="-0.0" ixz="-0.0" iyy="9.444963416746768e-07" iyz="-6.626528029999673e-17" izz="1.7277846643404076e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<link name="leg1TipLines">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_tip_lines.stl"/>
+			</geometry>
+			<material name="OrangeTransparent"/>
+		</visual>
+	</link>
+
+	<joint name="leg1TipLines_joint" type="fixed">
+		<parent link="leg1"/>
+		<child link="leg1TipLines"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="leg2">
+		<inertial>
+			<mass value="0.004379935099987052" />
+			<origin rpy="0 0 0" xyz="-0.024734187335146138 0.0 0.0"/>
+			<inertia ixx="7.851570949168792e-07" ixy="-0.0" ixz="-0.0" iyy="9.444963416746768e-07" iyz="-6.626528029999673e-17" izz="1.7277846643404076e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<link name="leg2TipLines">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_tip_lines.stl"/>
+			</geometry>
+			<material name="OrangeTransparent"/>
+		</visual>
+	</link>
+
+	<joint name="leg2TipLines_joint" type="fixed">
+		<parent link="leg2"/>
+		<child link="leg2TipLines"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="leg3">
+		<inertial>
+			<mass value="0.004379935099987052" />
+			<origin rpy="0 0 0" xyz="-0.024734187335146138 0.0 0.0"/>
+			<inertia ixx="7.851570949168792e-07" ixy="-0.0" ixz="-0.0" iyy="9.444963416746768e-07" iyz="-6.626528029999673e-17" izz="1.7277846643404076e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<link name="leg3TipLines">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_tip_lines.stl"/>
+			</geometry>
+			<material name="OrangeTransparent"/>
+		</visual>
+	</link>
+
+	<joint name="leg3TipLines_joint" type="fixed">
+		<parent link="leg3"/>
+		<child link="leg3TipLines"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<!-- Leg plates (connecting each leg to its motor horn) -->
+	<link name="leg1Plate">
+		<inertial>
+			<mass value="0.008251055597005083" />
+			<origin rpy="0 0 0" xyz="-0.02 0.0 0.0"/>
+			<inertia ixx="2.4815050252619176e-06" ixy="-0.0" ixz="-0.0" iyy="1.106329074332898e-06" iyz="-0.0" izz="3.575457515843066e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_plate.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="leg1_joint" type="fixed">
+		<parent link="leg1Plate"/>
+		<child link="leg1"/>
+		<origin rpy="0 0 0" xyz="0 0 0.0023"/>
+	</joint>
+
+	<link name="leg2Plate">
+		<inertial>
+			<mass value="0.008251055597005083" />
+			<origin rpy="0 0 0" xyz="-0.02 0.0 0.0"/>
+			<inertia ixx="2.4815050252619176e-06" ixy="-0.0" ixz="-0.0" iyy="1.106329074332898e-06" iyz="-0.0" izz="3.575457515843066e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_plate.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="leg2_joint" type="fixed">
+		<parent link="leg2Plate"/>
+		<child link="leg2"/>
+		<origin rpy="0 0 0" xyz="0 0 0.0023"/>
+	</joint>
+
+	<link name="leg3Plate">
+		<inertial>
+			<mass value="0.008251055597005083" />
+			<origin rpy="0 0 0" xyz="-0.02 0.0 0.0"/>
+			<inertia ixx="2.4815050252619176e-06" ixy="-0.0" ixz="-0.0" iyy="1.106329074332898e-06" iyz="-0.0" izz="3.575457515843066e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_plate.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="leg3_joint" type="fixed">
+		<parent link="leg3Plate"/>
+		<child link="leg3"/>
+		<origin rpy="0 0 0" xyz="0 0 0.0023"/>
+	</joint>
+
+	<!-- Joints connecting leg plates to the hexagon base link -->
+	<joint name="l1" type="revolute">
+		<parent link="base"/>
+		<child link="leg1Plate"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="0.92" lower="0" upper="1.4" velocity="3.5"/>
+		<origin rpy="0 0 0" xyz="-0.04289165124598852 0.0 0.011749999999999998"/>
+	</joint>
+
+	<joint name="l2" type="revolute">
+		<parent link="base"/>
+		<child link="leg2Plate"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="0.92" lower="0" upper="1.4" velocity="3.5"/>
+		<origin rpy="0 0 2.0943951023931953" xyz="0.02144582562299426 -0.03714525958928853 0.011749999999999998"/>
+	</joint>
+
+	<joint name="l3" type="revolute">
+		<parent link="base"/>
+		<child link="leg3Plate"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="0.92" lower="0" upper="1.4" velocity="3.5"/>
+		<origin rpy="0 0 -2.0943951023931953" xyz="0.02144582562299426 0.03714525958928853 0.011749999999999998"/>
+	</joint>
+
+	<!-- Legs upper links -->
+	<link name="leg1top">
+		<inertial>
+			<mass value="0.004379935099987052" />
+			<origin rpy="0 0 0" xyz="0.03426581266485386 0.0 0.0"/>
+			<inertia ixx="7.851570949168792e-07" ixy="-0.0" ixz="-0.0" iyy="9.444963416746768e-07" iyz="-6.626528029999673e-17" izz="1.7277846643404076e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0.059 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<link name="leg1topTipLines">
+		<visual>
+			<origin rpy="0 0 0" xyz="0.059 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_tip_lines.stl"/>
+			</geometry>
+			<material name="OrangeTransparent"/>
+		</visual>
+	</link>
+
+	<joint name="leg1topTipLines_joint" type="fixed">
+		<parent link="leg1top"/>
+		<child link="leg1topTipLines"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="leg2top">
+		<inertial>
+			<mass value="0.004379935099987052" />
+			<origin rpy="0 0 0" xyz="0.03426581266485386 0.0 0.0"/>
+			<inertia ixx="7.851570949168792e-07" ixy="-0.0" ixz="-0.0" iyy="9.444963416746768e-07" iyz="-6.626528029999673e-17" izz="1.7277846643404076e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0.059 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<link name="leg2topTipLines">
+		<visual>
+			<origin rpy="0 0 0" xyz="0.059 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_tip_lines.stl"/>
+			</geometry>
+			<material name="OrangeTransparent"/>
+		</visual>
+	</link>
+
+	<joint name="leg2topTipLines_joint" type="fixed">
+		<parent link="leg2top"/>
+		<child link="leg2topTipLines"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="leg3top">
+		<inertial>
+			<mass value="0.004379935099987052" />
+			<origin rpy="0 0 0" xyz="0.03426581266485386 0.0 0.0"/>
+			<inertia ixx="7.851570949168792e-07" ixy="-0.0" ixz="-0.0" iyy="9.444963416746768e-07" iyz="-6.626528029999673e-17" izz="1.7277846643404076e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0.059 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<link name="leg3topTipLines">
+		<visual>
+			<origin rpy="0 0 0" xyz="0.059 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_leg_tip_lines.stl"/>
+			</geometry>
+			<material name="OrangeTransparent"/>
+		</visual>
+	</link>
+
+	<joint name="leg3topTipLines_joint" type="fixed">
+		<parent link="leg3top"/>
+		<child link="leg3topTipLines"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<!-- Spherical joints connecting leg lower and upper links -->
+	<link name="l1RotX"/>
+
+	<link name="l1RotY"/>
+
+	<joint name="x_l1rotx" type="revolute">
+		<parent link="leg1"/>
+		<child link="l1RotX"/>
+		<axis xyz="1 0 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 3.141592653589793 0" xyz="-0.059 0 0"/>
+	</joint>
+
+	<joint name="x_l1roty" type="revolute">
+		<parent link="l1RotX"/>
+		<child link="l1RotY"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="0.1" upper="3.13" velocity="7"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<joint name="x_l1top" type="revolute">
+		<parent link="l1RotY"/>
+		<child link="leg1top"/>
+		<axis xyz="1 0 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="l2RotX"/>
+
+	<link name="l2RotY"/>
+
+	<joint name="x_l2rotx" type="revolute">
+		<parent link="leg2"/>
+		<child link="l2RotX"/>
+		<axis xyz="1 0 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 3.141592653589793 0" xyz="-0.059 0 0"/>
+	</joint>
+
+	<joint name="x_l2roty" type="revolute">
+		<parent link="l2RotX"/>
+		<child link="l2RotY"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="0.1" upper="3.13" velocity="7"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<joint name="x_l2top" type="revolute">
+		<parent link="l2RotY"/>
+		<child link="leg2top"/>
+		<axis xyz="1 0 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="l3RotX"/>
+
+	<link name="l3RotY"/>
+
+	<joint name="x_l3rotx" type="revolute">
+		<parent link="leg3"/>
+		<child link="l3RotX"/>
+		<axis xyz="1 0 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 3.141592653589793 0" xyz="-0.059 0 0"/>
+	</joint>
+
+	<joint name="x_l3roty" type="revolute">
+		<parent link="l3RotX"/>
+		<child link="l3RotY"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="0.1" upper="3.13" velocity="7"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<joint name="x_l3top" type="revolute">
+		<parent link="l3RotY"/>
+		<child link="leg3top"/>
+		<axis xyz="1 0 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 0 0" xyz="0 0 0"/>
+	</joint>
+
+	<!-- Top hexagon link (thickness: 0.0013 m) -->
+	<link name="top">
+		<inertial>
+			<mass value="0.015303003759224497" />
+			<origin rpy="0 0 0" xyz="-0.052291651245988516 0.0 0.0"/>
+			<inertia ixx="1.4337356113975551e-05" ixy="-8.564787478774577e-15" ixz="-0.0" iyy="1.4337355689082575e-05" iyz="-0.0" izz="2.867040145708491e-05"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="-0.052291651245988516 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_top.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<!-- Top leg plates and leg1 joint to the top hexagon -->
+	<link name="leg1TopPlate">
+		<inertial>
+			<mass value="0.0028001569370839745" />
+			<origin rpy="0 0 0" xyz="-0.01325504977074277 3.786375223326105e-12 0.0"/>
+			<inertia ixx="1.0854565439880659e-06" ixy="-1.405359341517883e-16" ixz="2.899106013124857e-17" iyy="1.5567791281159327e-07" iyz="-1.1712905990526765e-16" izz="1.239939723239378e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_top_leg_plate.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="l1topBase" type="revolute">
+		<parent link="leg1top"/>
+		<child link="leg1TopPlate"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="0" upper="1.56" velocity="7"/>
+		<origin rpy="0 3.141592653589793 0" xyz="0.059 0 0"/>
+	</joint>
+
+	<joint name="leg1TopPlate_joint" type="fixed">
+		<parent link="leg1TopPlate"/>
+		<child link="top"/>
+		<origin rpy="0 0 0" xyz="0 0 -0.00145"/>
+	</joint>
+
+	<link name="leg2TopPlate">
+		<inertial>
+			<mass value="0.0028001569370839745" />
+			<origin rpy="0 0 0" xyz="-0.01325504977074277 3.786375223326105e-12 0.0"/>
+			<inertia ixx="1.0854565439880659e-06" ixy="-1.405359341517883e-16" ixz="2.899106013124857e-17" iyy="1.5567791281159327e-07" iyz="-1.1712905990526765e-16" izz="1.239939723239378e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_top_leg_plate.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="leg2TopPlate_joint" type="fixed">
+		<parent link="top"/>
+		<child link="leg2TopPlate"/>
+		<origin rpy="0 0 -2.0943951023931957" xyz="-0.07843747686898278 -0.04528589838486225 0.00145"/>
+	</joint>
+
+	<link name="leg3TopPlate">
+		<inertial>
+			<mass value="0.0028001569370839745" />
+			<origin rpy="0 0 0" xyz="-0.01325504977074277 3.786375223326105e-12 0.0"/>
+			<inertia ixx="1.0854565439880659e-06" ixy="-1.405359341517883e-16" ixz="2.899106013124857e-17" iyy="1.5567791281159327e-07" iyz="-1.1712905990526765e-16" izz="1.239939723239378e-06"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"/>
+			<geometry>
+				<mesh filename="package://robogami_description/meshes/robogami_small_top_leg_plate.stl"/>
+			</geometry>
+			<material name="Gray"/>
+		</visual>
+	</link>
+
+	<joint name="leg3TopPlate_joint" type="fixed">
+		<parent link="top"/>
+		<child link="leg3TopPlate"/>
+		<origin rpy="0 0 2.0943951023931957" xyz="-0.07843747686898278 0.04528589838486225 0.00145"/>
+	</joint>
+
+	<!-- Auxiliary virtual links and associalted joints for defining contact surfaces and closed chains -->
+	<link name="leg2TopMove"/>
+
+	<link name="leg3TopMove"/>
+
+	<joint name="l2TopMove" type="revolute">
+		<parent link="leg2top"/>
+		<child link="leg2TopMove"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 -1.5707963267948966 0" xyz="0.059 0 0"/>
+	</joint>
+
+	<joint name="l3TopMove" type="revolute">
+		<parent link="leg3top"/>
+		<child link="leg3TopMove"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="-1.56" upper="1.56" velocity="7"/>
+		<origin rpy="0 -1.5707963267948966 0" xyz="0.059 0 0"/>
+	</joint>
+
+	<link name="topCenter"/>
+
+	<joint name="topCenter" type="fixed">
+		<parent link="top"/>
+		<child link="topCenter"/>
+		<origin rpy="0 3.141592653589793 0" xyz="-0.052291651245988516 0 0"/>
+	</joint>
+
+	<link name="endEffector"/>
+
+	<joint name="ee" type="fixed">
+		<parent link="topCenter"/>
+		<child link="endEffector"/>
+		<origin rpy="3.141592653589793 -1.5707963267948966 0" xyz="0 0 0"/>
+	</joint>
+
+	<link name="topleg2"/>
+
+	<joint name="topleg2" type="fixed">
+		<parent link="top"/>
+		<child link="topleg2"/>
+		<origin rpy="0 1.5707963267948966 -2.0943951023931953" xyz="-0.07843747686898278 -0.04528589838486225 0.00145"/>
+	</joint>
+
+	<link name="topleg3"/>
+
+	<joint name="topleg3" type="fixed">
+		<parent link="top"/>
+		<child link="topleg3"/>
+		<origin rpy="0 1.5707963267948966 2.0943951023931953" xyz="-0.07843747686898278 0.04528589838486225 0.00145"/>
+	</joint>
+
+	<!-- Corner collision shapes -->
+	<link name="leg1lowerLeftConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg1lowerLeftConner_joint" type="fixed">
+		<parent link="leg1"/>
+		<child link="leg1lowerLeftConner"/>
+		<origin rpy="0 0 0" xyz="-0.0385 -0.0245 0"/>
+	</joint>
+
+	<link name="leg1lowerRightConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg1lowerRightConner_joint" type="fixed">
+		<parent link="leg1"/>
+		<child link="leg1lowerRightConner"/>
+		<origin rpy="0 0 0" xyz="-0.0385 0.0245 0"/>
+	</joint>
+
+	<link name="leg1topLeftConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg1topLeftConner_joint" type="fixed">
+		<parent link="leg1top"/>
+		<child link="leg1topLeftConner"/>
+		<origin rpy="0 0 0" xyz="0.020499999999999997 -0.0245 0"/>
+	</joint>
+
+	<link name="leg1topRightConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg1topRightConner_joint" type="fixed">
+		<parent link="leg1top"/>
+		<child link="leg1topRightConner"/>
+		<origin rpy="0 0 0" xyz="0.020499999999999997 0.0245 0"/>
+	</joint>
+
+	<link name="leg2lowerLeftConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg2lowerLeftConner_joint" type="fixed">
+		<parent link="leg2"/>
+		<child link="leg2lowerLeftConner"/>
+		<origin rpy="0 0 0" xyz="-0.0385 -0.0245 0"/>
+	</joint>
+
+	<link name="leg2lowerRightConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg2lowerRightConner_joint" type="fixed">
+		<parent link="leg2"/>
+		<child link="leg2lowerRightConner"/>
+		<origin rpy="0 0 0" xyz="-0.0385 0.0245 0"/>
+	</joint>
+
+	<link name="leg2topLeftConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg2topLeftConner_joint" type="fixed">
+		<parent link="leg2top"/>
+		<child link="leg2topLeftConner"/>
+		<origin rpy="0 0 0" xyz="0.020499999999999997 -0.0245 0"/>
+	</joint>
+
+	<link name="leg2topRightConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg2topRightConner_joint" type="fixed">
+		<parent link="leg2top"/>
+		<child link="leg2topRightConner"/>
+		<origin rpy="0 0 0" xyz="0.020499999999999997 0.0245 0"/>
+	</joint>
+
+	<link name="leg3lowerLeftConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg3lowerLeftConner_joint" type="fixed">
+		<parent link="leg3"/>
+		<child link="leg3lowerLeftConner"/>
+		<origin rpy="0 0 0" xyz="-0.0385 -0.0245 0"/>
+	</joint>
+
+	<link name="leg3lowerRightConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg3lowerRightConner_joint" type="fixed">
+		<parent link="leg3"/>
+		<child link="leg3lowerRightConner"/>
+		<origin rpy="0 0 0" xyz="-0.0385 0.0245 0"/>
+	</joint>
+
+	<link name="leg3topLeftConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg3topLeftConner_joint" type="fixed">
+		<parent link="leg3top"/>
+		<child link="leg3topLeftConner"/>
+		<origin rpy="0 0 0" xyz="0.020499999999999997 -0.0245 0"/>
+	</joint>
+
+	<link name="leg3topRightConner">
+		<collision>
+			<geometry>
+				<sphere radius="0.001"/>
+			</geometry>
+		</collision>
+	</link>
+
+	<joint name="leg3topRightConner_joint" type="fixed">
+		<parent link="leg3top"/>
+		<child link="leg3topRightConner"/>
+		<origin rpy="0 0 0" xyz="0.020499999999999997 0.0245 0"/>
+	</joint>
+
+
+</robot>

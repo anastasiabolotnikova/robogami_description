@@ -1,15 +1,15 @@
 3
 10 16 24
-     0 -0.0245 0.0008 
-     0 0.0245 0.0008 
--0.0385 0.0245 0.0008 
--0.0385 -0.0245 0.0008 
-     0 -0.0245 -0.0008 
-     0 0.0245 -0.0008 
--0.0385 0.0245 -0.0008 
--0.0385 -0.0245 -0.0008 
--0.059      0 0.0008 
--0.059      0 -0.0008 
+ 0.059 -0.0245 0.0008 
+ 0.059 0.0245 0.0008 
+0.0205 0.0245 0.0008 
+0.0205 -0.0245 0.0008 
+ 0.059 -0.0245 -0.0008 
+ 0.059 0.0245 -0.0008 
+0.0205 0.0245 -0.0008 
+0.0205 -0.0245 -0.0008 
+     0      0 0.0008 
+     0      0 -0.0008 
 3 7 3 0 
 3 4 7 0 
 3 2 1 0 
@@ -27,32 +27,32 @@
 3 3 9 8 
 3 7 9 3 
 Vertices and facets:
-- p7(v7): -0.038 -0.025 -0.0008
+- p7(v7):  0.02 -0.025 -0.0008
   neighbors: f24 f25 f41 f51
-- p3(v5): -0.038 -0.025 0.0008
+- p3(v5):  0.02 -0.025 0.0008
   neighbors: f24 f29 f30 f50 f51
-- p0(v2):     0 -0.025 0.0008
+- p0(v2): 0.059 -0.025 0.0008
   neighbors: f24 f25 f28 f30 f33 f34
-- p4(v4):     0 -0.025 -0.0008
+- p4(v4): 0.059 -0.025 -0.0008
   neighbors: f25 f34 f41 f43
-- p2(v8): -0.038 0.025 0.0008
+- p2(v8):  0.02 0.025 0.0008
   neighbors: f28 f29 f30 f37 f39 f46 f47
-- p1(v3):     0 0.025 0.0008
+- p1(v3): 0.059 0.025 0.0008
   neighbors: f28 f33 f37
-- p8(v1): -0.059     0 0.0008
+- p8(v1):     0     0 0.0008
   neighbors: f29 f46 f50
-- p5(v9):     0 0.025 -0.0008
+- p5(v9): 0.059 0.025 -0.0008
   neighbors: f33 f34 f37 f39 f42 f43
-- p6(v6): -0.038 0.025 -0.0008
+- p6(v6):  0.02 0.025 -0.0008
   neighbors: f39 f42 f47
-- p9(v10): -0.059     0 -0.0008
+- p9(v10):     0     0 -0.0008
   neighbors: f41 f42 f43 f46 f47 f50 f51
 - f24
     - flags: top simplicial tricoplanar keepcentrum
     - owner of normal & centrum is facet f24
     - normal:         0       -1       -0
     - offset:    -0.0245
-    - center: -0.01925 -0.0245      0 
+    - center: 0.03974999999999999 -0.0245      0 
     - vertices: p7(v7) p3(v5) p0(v2)
     - neighboring facets: f30 f25 f51
 - f25
@@ -60,7 +60,7 @@ Vertices and facets:
     - owner of normal & centrum is facet f24
     - normal:         0       -1       -0
     - offset:    -0.0245
-    - center: -0.01925 -0.0245      0 
+    - center: 0.03974999999999999 -0.0245      0 
     - vertices: p7(v7) p4(v4) p0(v2)
     - neighboring facets: f34 f24 f41
 - f28
@@ -68,7 +68,7 @@ Vertices and facets:
     - owner of normal & centrum is facet f28
     - normal:         0        0        1
     - offset:    -0.0008
-    - center: -0.0272      0 0.0008 
+    - center: 0.03179999999999999      0 0.0008 
     - vertices: p2(v8) p1(v3) p0(v2)
     - neighboring facets: f33 f30 f37
 - f29
@@ -76,7 +76,7 @@ Vertices and facets:
     - owner of normal & centrum is facet f28
     - normal:         0        0        1
     - offset:    -0.0008
-    - center: -0.0272      0 0.0008 
+    - center: 0.03179999999999999      0 0.0008 
     - vertices: p2(v8) p3(v5) p8(v1)
     - neighboring facets: f50 f46 f30
 - f30
@@ -84,23 +84,23 @@ Vertices and facets:
     - owner of normal & centrum is facet f28
     - normal:         0        0        1
     - offset:    -0.0008
-    - center: -0.0272      0 0.0008 
+    - center: 0.03179999999999999      0 0.0008 
     - vertices: p2(v8) p3(v5) p0(v2)
     - neighboring facets: f24 f28 f29
 - f33
     - flags: bottom simplicial tricoplanar keepcentrum
     - owner of normal & centrum is facet f33
     - normal:         1       -0       -0
-    - offset:         -0
-    - center:      0      0      0 
+    - offset:     -0.059
+    - center:  0.059      0      0 
     - vertices: p5(v9) p1(v3) p0(v2)
     - neighboring facets: f28 f34 f37
 - f34
     - flags: top simplicial tricoplanar
     - owner of normal & centrum is facet f33
     - normal:         1       -0       -0
-    - offset:         -0
-    - center:      0      0      0 
+    - offset:     -0.059
+    - center:  0.059      0      0 
     - vertices: p5(v9) p4(v4) p0(v2)
     - neighboring facets: f25 f33 f43
 - f37
@@ -108,7 +108,7 @@ Vertices and facets:
     - owner of normal & centrum is facet f37
     - normal:        -0        1        0
     - offset:    -0.0245
-    - center: -0.01925 0.0245      0 
+    - center: 0.03974999999999999 0.0245      0 
     - vertices: p5(v9) p2(v8) p1(v3)
     - neighboring facets: f28 f33 f39
 - f39
@@ -116,7 +116,7 @@ Vertices and facets:
     - owner of normal & centrum is facet f37
     - normal:        -0        1        0
     - offset:    -0.0245
-    - center: -0.01925 0.0245      0 
+    - center: 0.03974999999999999 0.0245      0 
     - vertices: p5(v9) p2(v8) p6(v6)
     - neighboring facets: f47 f42 f37
 - f41
@@ -124,7 +124,7 @@ Vertices and facets:
     - owner of normal & centrum is facet f41
     - normal:        -0       -0       -1
     - offset:    -0.0008
-    - center: -0.0272      0 -0.0008 
+    - center: 0.03179999999999999      0 -0.0008 
     - vertices: p9(v10) p7(v7) p4(v4)
     - neighboring facets: f25 f43 f51
 - f42
@@ -132,7 +132,7 @@ Vertices and facets:
     - owner of normal & centrum is facet f41
     - normal:        -0       -0       -1
     - offset:    -0.0008
-    - center: -0.0272      0 -0.0008 
+    - center: 0.03179999999999999      0 -0.0008 
     - vertices: p9(v10) p5(v9) p6(v6)
     - neighboring facets: f39 f47 f43
 - f43
@@ -140,38 +140,38 @@ Vertices and facets:
     - owner of normal & centrum is facet f41
     - normal:        -0       -0       -1
     - offset:    -0.0008
-    - center: -0.0272      0 -0.0008 
+    - center: 0.03179999999999999      0 -0.0008 
     - vertices: p9(v10) p5(v9) p4(v4)
     - neighboring facets: f34 f41 f42
 - f46
     - flags: top simplicial tricoplanar keepcentrum
     - owner of normal & centrum is facet f46
     - normal:   -0.7669   0.6417       -0
-    - offset: -0.04524927
-    - center: -0.04875 0.01225      0 
+    - offset:         -0
+    - center: 0.01025 0.01225      0 
     - vertices: p9(v10) p2(v8) p8(v1)
     - neighboring facets: f29 f50 f47
 - f47
     - flags: bottom simplicial tricoplanar
     - owner of normal & centrum is facet f46
     - normal:   -0.7669   0.6417       -0
-    - offset: -0.04524927
-    - center: -0.04875 0.01225      0 
+    - offset:         -0
+    - center: 0.01025 0.01225      0 
     - vertices: p9(v10) p2(v8) p6(v6)
     - neighboring facets: f39 f42 f46
 - f50
     - flags: bottom simplicial tricoplanar keepcentrum
     - owner of normal & centrum is facet f50
     - normal:   -0.7669  -0.6417        0
-    - offset: -0.04524927
-    - center: -0.04875 -0.01225      0 
+    - offset:         -0
+    - center: 0.01025 -0.01225      0 
     - vertices: p9(v10) p3(v5) p8(v1)
     - neighboring facets: f29 f46 f51
 - f51
     - flags: bottom simplicial tricoplanar
     - owner of normal & centrum is facet f50
     - normal:   -0.7669  -0.6417        0
-    - offset: -0.04524927
-    - center: -0.04875 -0.01225      0 
+    - offset:         -0
+    - center: 0.01025 -0.01225      0 
     - vertices: p9(v10) p7(v7) p3(v5)
     - neighboring facets: f24 f50 f41

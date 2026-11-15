@@ -22,6 +22,11 @@ at a time. Unlike the baseline script (which reuses one
 hexagon mesh/mass for both the base and top plates), base and top are generated as independent
 meshes, each with its own thickness, mass, inertia and convex hull.
 
+Collision hulls (`convex/<model>/`): the plates are hexagonal prisms from the six outline corners (12 vertices,
+20 triangles; the same volume as the mesh's convex hull, without the hole and edge points), the legs pentagon
+prisms (10 vertices, 16 triangles; the `leg*top` hulls are copies of the leg hull). Hulls are in the mesh's own frame,
+without the links' visual offsets: mc_rtc places each hull at its link's visual origin itself.
+
 Generate a variant's URDF from inside `src/`, e.g.:
 ```
 python3 generate_robot_description_detailed.py ../etc/robogami_config_small.yaml

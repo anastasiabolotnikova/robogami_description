@@ -465,30 +465,33 @@ def write_cloud_file(filename, vertices):
         for p in vertices:
             f.write(f"{p[0]} {p[1]} {p[2]}\n")
 
-# mc_rtc loads hull files in the link frame, ignoring the URDF visual offset, so clouds of links
-# drawn with an offset ("top" at -top_r, upper legs at side_H) are shifted the same way
+# Plate hulls: hexagonal prisms from the six outline corners (the mesh's hole and the extra points on its edges do not
+# change the hull), 12 vertices / 20 triangles
+def hexagon_prism_vertices(side, thickness):
+    angles = np.radians(30.0 + 60.0 * np.arange(6))
+    corners = np.stack([side * np.cos(angles), side * np.sin(angles)], 1)
+    return np.vstack([np.c_[corners, np.full(6, -thickness / 2.0)], np.c_[corners, np.full(6, thickness / 2.0)]])
+
 base_cloud = "base.qc"
 top_cloud = "top.qc"
 leg_cloud = "leg.qc"
-legtop_cloud = "legtop.qc"
-write_cloud_file(convex_folder+base_cloud, base_vertices)
-write_cloud_file(convex_folder+top_cloud, top_vertices + np.array([-top_r, 0, 0]))
+write_cloud_file(convex_folder+base_cloud, hexagon_prism_vertices(base_a, base_t))
+write_cloud_file(convex_folder+top_cloud, hexagon_prism_vertices(base_a, top_t))
 write_cloud_file(convex_folder+leg_cloud, side_vertices)
-write_cloud_file(convex_folder+legtop_cloud, side_vertices + np.array([side_H, 0, 0]))
 
 # Generate convex collision hull files from the cloud files
 subprocess.run(["qconvex", "TI", convex_folder+base_cloud, "TO", convex_folder+"base-ch.txt", "Qt", "o", "f",], check=True)
 subprocess.run(["qconvex", "TI", convex_folder+top_cloud, "TO", convex_folder+"top-ch.txt", "Qt", "o", "f",], check=True)
 subprocess.run(["qconvex", "TI", convex_folder+leg_cloud, "TO", convex_folder+"leg1-ch.txt", "Qt", "o", "f",], check=True)
-subprocess.run(["qconvex", "TI", convex_folder+legtop_cloud, "TO", convex_folder+"leg1top-ch.txt", "Qt", "o", "f",], check=True)
 
-# Hull files for every link (lower legs share one, upper legs another)
+# Hull files for every link (legs share one)
 shutil.copy(f"../convex/{convex_folder}/leg1-ch.txt", f"../convex/{convex_folder}/leg2-ch.txt")
 shutil.copy(f"../convex/{convex_folder}/leg1-ch.txt", f"../convex/{convex_folder}/leg3-ch.txt")
-shutil.copy(f"../convex/{convex_folder}/leg1top-ch.txt", f"../convex/{convex_folder}/leg2top-ch.txt")
-shutil.copy(f"../convex/{convex_folder}/leg1top-ch.txt", f"../convex/{convex_folder}/leg3top-ch.txt")
+shutil.copy(f"../convex/{convex_folder}/leg1-ch.txt", f"../convex/{convex_folder}/leg1top-ch.txt")
+shutil.copy(f"../convex/{convex_folder}/leg1-ch.txt", f"../convex/{convex_folder}/leg2top-ch.txt")
+shutil.copy(f"../convex/{convex_folder}/leg1-ch.txt", f"../convex/{convex_folder}/leg3top-ch.txt")
 
 # Remove the cloud files
-for cloud in (base_cloud, top_cloud, leg_cloud, legtop_cloud):
+for cloud in (base_cloud, top_cloud, leg_cloud):
     file = Path(convex_folder+cloud)
     if file.exists(): file.unlink()

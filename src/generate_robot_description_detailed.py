@@ -393,28 +393,26 @@ urdf.write(generate_spherical_joint_urdf_str("leg3", "leg3top", "l3RotX", "l3Rot
 urdf.write('\t<!-- Top hexagon link (thickness: {} m) -->\n'.format(top_t))
 urdf.write(generate_link_urdf_str("top", top_mesh_name, top_mass, top_cog, top_inertia, -top_r))
 
-# Top leg plates under the top hexagon: leg1 hinges on its plate (l1topBase), which holds the top
-# hexagon; legs 2/3 close the chain through contacts, so their plates are fixed to the top
-urdf.write('\t<!-- Top leg plates and leg1 joint to the top hexagon -->\n')
-urdf.write(generate_link_urdf_str("leg1TopPlate", top_leg_plate_mesh_name, top_leg_plate_mass, top_leg_plate_cog, top_leg_plate_inertia))
-urdf.write(generate_joint_urdf_str("l1topBase", "leg1top", "leg1TopPlate", 0, 1.56, "0 1 0", [0, radians(180.0), 0], [side_H, 0, 0], unactuated_joint_torque_limit, unactuated_joint_speed_limit))
+# Top leg plates: each leg hinges on its own top leg plate (l1topBase, l2TopMove, l3TopMove, all the same hinge).
+# Leg1's plate holds the top hexagon; legs 2/3 close their chains through contacts between their plates ("Leg2",
+# "Leg3") and the places on the top hexagon where they attach ("TopLeg2", "TopLeg3", links topleg2/topleg3)
+urdf.write('\t<!-- Top leg plates, hinged on the legs; the one of leg1 holds the top hexagon -->\n')
+for i, joint in ((1, "l1topBase"), (2, "l2TopMove"), (3, "l3TopMove")):
+    urdf.write(generate_link_urdf_str(f"leg{i}TopPlate", top_leg_plate_mesh_name, top_leg_plate_mass, top_leg_plate_cog, top_leg_plate_inertia))
+    urdf.write(generate_joint_urdf_str(joint, f"leg{i}top", f"leg{i}TopPlate", 0, 1.56, "0 1 0", [0, radians(180.0), 0], [side_H, 0, 0], unactuated_joint_torque_limit, unactuated_joint_speed_limit))
 urdf.write(generate_fixed_attachment_joint_urdf_str("leg1TopPlate_joint", "leg1TopPlate", "top", [0, 0, 0], [0, 0, -top_hinge_below_top]))
+
+# Where the top leg plates of legs 2/3 attach under the top hexagon (closed chains: the plate's frame is there)
+urdf.write('\t<!-- Attachment frames of legs 2/3 top leg plates on the top hexagon (closed chains) -->\n')
 for i in (2, 3):
     hx, hy, hz = top_leg_attachment_position(*leg_attachment_positions[i - 1][:2])
     yaw = atan2(hy, hx + top_r) # radially outward
-    urdf.write(generate_link_urdf_str(f"leg{i}TopPlate", top_leg_plate_mesh_name, top_leg_plate_mass, top_leg_plate_cog, top_leg_plate_inertia))
-    urdf.write(generate_fixed_attachment_joint_urdf_str(f"leg{i}TopPlate_joint", "top", f"leg{i}TopPlate", [0, 0, yaw], [hx, hy, hz]))
+    urdf.write(generate_fixed_joint_link(f"topleg{i}", f"topleg{i}", "top", [0, 0, yaw, hx, hy, hz]))
 
-# Auxiliary virtual links and associalted joints for defining contact surfaces and closed chains
-urdf.write('\t<!-- Auxiliary virtual links and associalted joints for defining contact surfaces and closed chains -->\n')
-urdf.write('\t<link name="leg2TopMove"/>\n\n')
-urdf.write('\t<link name="leg3TopMove"/>\n\n')
-urdf.write(generate_joint_urdf_str("l2TopMove", "leg2top", "leg2TopMove", -1.56, 1.56, "0 1 0", [0, radians(-90.0), 0], [side_H, 0, 0], unactuated_joint_torque_limit, unactuated_joint_speed_limit))
-urdf.write(generate_joint_urdf_str("l3TopMove", "leg3top", "leg3TopMove", -1.56, 1.56, "0 1 0", [0, radians(-90.0), 0], [side_H, 0, 0], unactuated_joint_torque_limit, unactuated_joint_speed_limit))
+# Auxiliary virtual links
+urdf.write('\t<!-- Auxiliary virtual links -->\n')
 urdf.write(generate_fixed_joint_link("topCenter", "topCenter", "top", [0, radians(180.0), 0, -top_r, 0, 0]))
 urdf.write(generate_fixed_joint_link("endEffector", "ee", "topCenter", [radians(180.0), radians(-90.0), 0, 0, 0, 0]))
-urdf.write(generate_fixed_joint_link("topleg2", "topleg2", "top", [0, radians(90.0), radians(-120.0), *top_leg_attachment_position(*leg_attachment_positions[1][:2])]))
-urdf.write(generate_fixed_joint_link("topleg3", "topleg3", "top", [0, radians(90.0), radians(120.0), *top_leg_attachment_position(*leg_attachment_positions[2][:2])]))
 
 # Corner collision links
 urdf.write('\t<!-- Corner collision shapes -->\n')
@@ -446,8 +444,8 @@ rsdf.write(generate_contact_surface("base", "Base"))
 rsdf.write(generate_contact_surface("topCenter", "Top"))
 rsdf.write(generate_contact_surface("topleg2", "TopLeg2"))
 rsdf.write(generate_contact_surface("topleg3", "TopLeg3"))
-rsdf.write(generate_contact_surface("leg2TopMove", "Leg2"))
-rsdf.write(generate_contact_surface("leg3TopMove", "Leg3"))
+rsdf.write(generate_contact_surface("leg2TopPlate", "Leg2"))
+rsdf.write(generate_contact_surface("leg3TopPlate", "Leg3"))
 
 # RSDF file end
 rsdf.write('</robot>')

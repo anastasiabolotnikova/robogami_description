@@ -558,7 +558,7 @@
 		</visual>
 	</link>
 
-	<!-- Top leg plates and leg1 joint to the top hexagon -->
+	<!-- Top leg plates, hinged on the legs; the one of leg1 holds the top hexagon -->
 	<link name="leg1TopPlate">
 		<inertial>
 			<mass value="0.0028001569370839745" />
@@ -582,12 +582,6 @@
 		<origin rpy="0 3.141592653589793 0" xyz="0.059 0 0"/>
 	</joint>
 
-	<joint name="leg1TopPlate_joint" type="fixed">
-		<parent link="leg1TopPlate"/>
-		<child link="top"/>
-		<origin rpy="0 0 0" xyz="0 0 -0.00145"/>
-	</joint>
-
 	<link name="leg2TopPlate">
 		<inertial>
 			<mass value="0.0028001569370839745" />
@@ -603,10 +597,12 @@
 		</visual>
 	</link>
 
-	<joint name="leg2TopPlate_joint" type="fixed">
-		<parent link="top"/>
+	<joint name="l2TopMove" type="revolute">
+		<parent link="leg2top"/>
 		<child link="leg2TopPlate"/>
-		<origin rpy="0 0 -2.0943951023931957" xyz="-0.07843747686898278 -0.04528589838486225 0.00145"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="0" upper="1.56" velocity="6.5"/>
+		<origin rpy="0 3.141592653589793 0" xyz="0.059 0 0"/>
 	</joint>
 
 	<link name="leg3TopPlate">
@@ -624,33 +620,38 @@
 		</visual>
 	</link>
 
-	<joint name="leg3TopPlate_joint" type="fixed">
-		<parent link="top"/>
+	<joint name="l3TopMove" type="revolute">
+		<parent link="leg3top"/>
 		<child link="leg3TopPlate"/>
+		<axis xyz="0 1 0"/>
+		<limit effort="1" lower="0" upper="1.56" velocity="6.5"/>
+		<origin rpy="0 3.141592653589793 0" xyz="0.059 0 0"/>
+	</joint>
+
+	<joint name="leg1TopPlate_joint" type="fixed">
+		<parent link="leg1TopPlate"/>
+		<child link="top"/>
+		<origin rpy="0 0 0" xyz="0 0 -0.00145"/>
+	</joint>
+
+	<!-- Attachment frames of legs 2/3 top leg plates on the top hexagon (closed chains) -->
+	<link name="topleg2"/>
+
+	<joint name="topleg2" type="fixed">
+		<parent link="top"/>
+		<child link="topleg2"/>
+		<origin rpy="0 0 -2.0943951023931957" xyz="-0.07843747686898278 -0.04528589838486225 0.00145"/>
+	</joint>
+
+	<link name="topleg3"/>
+
+	<joint name="topleg3" type="fixed">
+		<parent link="top"/>
+		<child link="topleg3"/>
 		<origin rpy="0 0 2.0943951023931957" xyz="-0.07843747686898278 0.04528589838486225 0.00145"/>
 	</joint>
 
-	<!-- Auxiliary virtual links and associalted joints for defining contact surfaces and closed chains -->
-	<link name="leg2TopMove"/>
-
-	<link name="leg3TopMove"/>
-
-	<joint name="l2TopMove" type="revolute">
-		<parent link="leg2top"/>
-		<child link="leg2TopMove"/>
-		<axis xyz="0 1 0"/>
-		<limit effort="1" lower="-1.56" upper="1.56" velocity="6.5"/>
-		<origin rpy="0 -1.5707963267948966 0" xyz="0.059 0 0"/>
-	</joint>
-
-	<joint name="l3TopMove" type="revolute">
-		<parent link="leg3top"/>
-		<child link="leg3TopMove"/>
-		<axis xyz="0 1 0"/>
-		<limit effort="1" lower="-1.56" upper="1.56" velocity="6.5"/>
-		<origin rpy="0 -1.5707963267948966 0" xyz="0.059 0 0"/>
-	</joint>
-
+	<!-- Auxiliary virtual links -->
 	<link name="topCenter"/>
 
 	<joint name="topCenter" type="fixed">
@@ -665,22 +666,6 @@
 		<parent link="topCenter"/>
 		<child link="endEffector"/>
 		<origin rpy="3.141592653589793 -1.5707963267948966 0" xyz="0 0 0"/>
-	</joint>
-
-	<link name="topleg2"/>
-
-	<joint name="topleg2" type="fixed">
-		<parent link="top"/>
-		<child link="topleg2"/>
-		<origin rpy="0 1.5707963267948966 -2.0943951023931953" xyz="-0.07843747686898278 -0.04528589838486225 0.00145"/>
-	</joint>
-
-	<link name="topleg3"/>
-
-	<joint name="topleg3" type="fixed">
-		<parent link="top"/>
-		<child link="topleg3"/>
-		<origin rpy="0 1.5707963267948966 2.0943951023931953" xyz="-0.07843747686898278 0.04528589838486225 0.00145"/>
 	</joint>
 
 	<!-- Corner collision shapes -->

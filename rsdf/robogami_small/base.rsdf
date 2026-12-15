@@ -32,7 +32,7 @@
 		<material name="plastic" />
 	</planar_surface>
 
-	<planar_surface name="Leg2" link="leg2TopMove">
+	<planar_surface name="Leg2" link="leg2TopPlate">
 		<origin xyz="0 0 0 " rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />
@@ -40,7 +40,7 @@
 		<material name="plastic" />
 	</planar_surface>
 
-	<planar_surface name="Leg3" link="leg3TopMove">
+	<planar_surface name="Leg3" link="leg3TopPlate">
 		<origin xyz="0 0 0 " rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />

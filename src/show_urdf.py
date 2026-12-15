@@ -55,7 +55,7 @@ def compute_stance(robot_description, leg_angle_deg=None):
             if abs(cos_b) > 1.0:
                 raise ValueError(f"leg_angle {leg_angle_deg} deg can't close the chain for this model")
             b = math.acos(cos_b)
-        stance = {"l1": leg, "x_l1roty": b - leg, "l1topBase": math.pi - b, "l2TopMove": 0.0}
+        stance = {"l1": leg, "x_l1roty": b - leg, "l1topBase": math.pi - b, "l2TopMove": math.pi - b}  # legs 2/3 hinge as leg 1
     stance.update({"l2": stance["l1"], "l3": stance["l1"], "x_l2roty": stance["x_l1roty"],
                    "x_l3roty": stance["x_l1roty"], "l3TopMove": stance["l2TopMove"]})
     # the GUI sliders would silently clamp out-of-range values and break the closed chain

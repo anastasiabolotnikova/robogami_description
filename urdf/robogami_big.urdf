@@ -26,8 +26,8 @@
 	motor_width=0.0285
 	motor_height=0.0465
 	motor_depth=0.034
-	motor_shift=-0.004
-	top_leg_attachment_inward_shift=0.004
+	motor_shift=-0.007
+	top_leg_attachment_inward_shift=0.005
 	leg_rotation_axis_inward_shift=0.012
 	leg_rotation_axis_downward_shift=0.015
 	unactuated_joint_torque_limit=1
@@ -87,7 +87,7 @@
 	<joint name="motor1_joint" type="fixed">
 		<parent link="base"/>
 		<child link="motor1"/>
-		<origin rpy="0 0 0.0" xyz="-0.037041651245988516 0.0 0.01575"/>
+		<origin rpy="0 0 0.0" xyz="-0.04004165124598851 0.0 0.01575"/>
 	</joint>
 
 	<link name="motor1EdgeLine">
@@ -124,7 +124,7 @@
 	<joint name="motor2_joint" type="fixed">
 		<parent link="base"/>
 		<child link="motor2"/>
-		<origin rpy="0 0 2.0943951023931953" xyz="0.018520825622994258 -0.03207901097714956 0.01575"/>
+		<origin rpy="0 0 2.0943951023931953" xyz="0.020020825622994256 -0.034677087188502875 0.01575"/>
 	</joint>
 
 	<link name="motor2EdgeLine">
@@ -161,7 +161,7 @@
 	<joint name="motor3_joint" type="fixed">
 		<parent link="base"/>
 		<child link="motor3"/>
-		<origin rpy="0 0 -2.0943951023931953" xyz="0.018520825622994258 0.03207901097714956 0.01575"/>
+		<origin rpy="0 0 -2.0943951023931953" xyz="0.020020825622994256 0.034677087188502875 0.01575"/>
 	</joint>
 
 	<link name="motor3EdgeLine">
@@ -344,7 +344,7 @@
 		<child link="leg1Plate"/>
 		<axis xyz="0 1 0"/>
 		<limit effort="1.9" lower="0" upper="1.4" velocity="4.0"/>
-		<origin rpy="0 0 0" xyz="-0.04829165124598851 0.0 0.015"/>
+		<origin rpy="0 0 0" xyz="-0.051291651245988515 0.0 0.015"/>
 	</joint>
 
 	<joint name="l2" type="revolute">
@@ -352,7 +352,7 @@
 		<child link="leg2Plate"/>
 		<axis xyz="0 1 0"/>
 		<limit effort="1.9" lower="0" upper="1.4" velocity="4.0"/>
-		<origin rpy="0 0 2.0943951023931953" xyz="0.024145825622994256 -0.041821796769724494 0.015"/>
+		<origin rpy="0 0 2.0943951023931953" xyz="0.025645825622994257 -0.044419872981077815 0.015"/>
 	</joint>
 
 	<joint name="l3" type="revolute">
@@ -360,7 +360,7 @@
 		<child link="leg3Plate"/>
 		<axis xyz="0 1 0"/>
 		<limit effort="1.9" lower="0" upper="1.4" velocity="4.0"/>
-		<origin rpy="0 0 -2.0943951023931953" xyz="0.024145825622994256 0.041821796769724494 0.015"/>
+		<origin rpy="0 0 -2.0943951023931953" xyz="0.025645825622994257 0.044419872981077815 0.015"/>
 	</joint>
 
 	<!-- Legs upper links -->
@@ -546,11 +546,11 @@
 	<link name="top">
 		<inertial>
 			<mass value="0.015303003759224497" />
-			<origin rpy="0 0 0" xyz="-0.052291651245988516 0.0 0.0"/>
+			<origin rpy="0 0 0" xyz="-0.051291651245988515 0.0 0.0"/>
 			<inertia ixx="1.4337356113975551e-05" ixy="-8.564787478774577e-15" ixz="-0.0" iyy="1.4337355689082575e-05" iyz="-0.0" izz="2.867040145708491e-05"/>
 		</inertial>
 		<visual>
-			<origin rpy="0 0 0" xyz="-0.052291651245988516 0 0"/>
+			<origin rpy="0 0 0" xyz="-0.051291651245988515 0 0"/>
 			<geometry>
 				<mesh filename="package://robogami_description/meshes/robogami_big_top.stl"/>
 			</geometry>
@@ -640,7 +640,7 @@
 	<joint name="topleg2" type="fixed">
 		<parent link="top"/>
 		<child link="topleg2"/>
-		<origin rpy="0 0 -2.0943951023931957" xyz="-0.07843747686898278 -0.04528589838486225 0.00145"/>
+		<origin rpy="0 0 -2.0943951023931957" xyz="-0.07693747686898278 -0.044419872981077815 0.00145"/>
 	</joint>
 
 	<link name="topleg3"/>
@@ -648,7 +648,7 @@
 	<joint name="topleg3" type="fixed">
 		<parent link="top"/>
 		<child link="topleg3"/>
-		<origin rpy="0 0 2.0943951023931957" xyz="-0.07843747686898278 0.04528589838486225 0.00145"/>
+		<origin rpy="0 0 2.0943951023931957" xyz="-0.07693747686898278 0.044419872981077815 0.00145"/>
 	</joint>
 
 	<!-- Auxiliary virtual links -->
@@ -657,7 +657,7 @@
 	<joint name="topCenter" type="fixed">
 		<parent link="top"/>
 		<child link="topCenter"/>
-		<origin rpy="0 3.141592653589793 0" xyz="-0.052291651245988516 0 0"/>
+		<origin rpy="0 3.141592653589793 0" xyz="-0.051291651245988515 0 0"/>
 	</joint>
 
 	<link name="endEffector"/>

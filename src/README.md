@@ -100,9 +100,11 @@ above the plate.
 
 Each motor box is pulled in from the raw hexagon-edge attachment point by half its own length, so
 it doesn't overhang the plate, then shifted radially by `motor_shift`: toward the hexagon center
-when positive ("small": 4mm), outward when negative ("medium"/"big": -4mm, their bigger motors
-attach to the base differently). `top_leg_attachment_inward_shift` sets how far inside the top
-hexagon's corners the legs attach to it.
+when positive, outward when negative. The values put both hinge axes, the leg's bottom one
+(the motor shaft) and its top one, the same distance inside their plate's edge: 12mm for "small"
+(`motor_shift` 2.6mm), 5mm for "medium"/"big" (`motor_shift` -7mm: their motor box overhangs the
+plate edge by 7mm). `top_leg_attachment_inward_shift` sets how far inside the top hexagon's edges
+the legs attach to it (the top hinge axis: "small" 12mm, "medium"/"big" 5mm).
 
 Each leg (`l1`/`l2`/`l3`) attaches at its motor's actual output-shaft rotation axis, not at the
 raw hexagon-edge point used to place the motor box itself: `leg_rotation_axis_inward_shift` and

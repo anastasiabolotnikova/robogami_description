@@ -442,10 +442,13 @@ rsdf.write('<robot name="robogami">\n\n')
 # Planar surfaces
 rsdf.write(generate_contact_surface("base", "Base"))
 rsdf.write(generate_contact_surface("topCenter", "Top"))
-rsdf.write(generate_contact_surface("topleg2", "TopLeg2"))
-rsdf.write(generate_contact_surface("topleg3", "TopLeg3"))
-rsdf.write(generate_contact_surface("leg2TopPlate", "Leg2"))
-rsdf.write(generate_contact_surface("leg3TopPlate", "Leg3"))
+# Closed chains: the surfaces of a pair coincide (topleg2/3 and leg2/3TopPlate frames are the same in the stance),
+# placed in the middle of the top leg plate (its area centroid), not on its hinge axis
+plate_middle = [top_leg_plate_cog[0], 0, 0]
+rsdf.write(generate_contact_surface("topleg2", "TopLeg2", plate_middle))
+rsdf.write(generate_contact_surface("topleg3", "TopLeg3", plate_middle))
+rsdf.write(generate_contact_surface("leg2TopPlate", "Leg2", plate_middle))
+rsdf.write(generate_contact_surface("leg3TopPlate", "Leg3", plate_middle))
 
 # RSDF file end
 rsdf.write('</robot>')

@@ -1,7 +1,7 @@
 <robot name="robogami">
 
 	<planar_surface name="Base" link="base">
-		<origin xyz="0 0 0 " rpy="0 0 0" />
+		<origin xyz="0 0 0" rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />
 		</points>
@@ -9,7 +9,7 @@
 	</planar_surface>
 
 	<planar_surface name="Top" link="topCenter">
-		<origin xyz="0 0 0 " rpy="0 0 0" />
+		<origin xyz="0 0 0" rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />
 		</points>
@@ -17,7 +17,7 @@
 	</planar_surface>
 
 	<planar_surface name="TopLeg2" link="topleg2">
-		<origin xyz="0 0 0 " rpy="0 0 0" />
+		<origin xyz="-0.01325504977074277 0 0" rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />
 		</points>
@@ -25,7 +25,7 @@
 	</planar_surface>
 
 	<planar_surface name="TopLeg3" link="topleg3">
-		<origin xyz="0 0 0 " rpy="0 0 0" />
+		<origin xyz="-0.01325504977074277 0 0" rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />
 		</points>
@@ -33,7 +33,7 @@
 	</planar_surface>
 
 	<planar_surface name="Leg2" link="leg2TopPlate">
-		<origin xyz="0 0 0 " rpy="0 0 0" />
+		<origin xyz="-0.01325504977074277 0 0" rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />
 		</points>
@@ -41,7 +41,7 @@
 	</planar_surface>
 
 	<planar_surface name="Leg3" link="leg3TopPlate">
-		<origin xyz="0 0 0 " rpy="0 0 0" />
+		<origin xyz="-0.01325504977074277 0 0" rpy="0 0 0" />
 		<points>
 			<point xy="0 0" />
 		</points>

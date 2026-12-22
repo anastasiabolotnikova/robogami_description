@@ -176,10 +176,10 @@ def generate_fixed_joint_link(link_name, joint_name, parent_link, joint_origin):
     ])
 
 # Contact surface string generating function
-def generate_contact_surface(parent_link, surface):
+def generate_contact_surface(parent_link, surface, xyz=(0, 0, 0)):
     return "\n".join([
         '\t<planar_surface name="{}" link="{}">'.format(surface, parent_link),
-        '\t\t<origin xyz="0 0 0 " rpy="0 0 0" />',
+        '\t\t<origin xyz="{} {} {}" rpy="0 0 0" />'.format(*xyz),
         '\t\t<points>',
         '\t\t\t<point xy="0 0" />',
         '\t\t</points>',

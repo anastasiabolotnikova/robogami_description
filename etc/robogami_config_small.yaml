@@ -31,8 +31,8 @@ motor_width: 0.020 #m
 motor_height: 0.034 #m
 motor_depth: 0.026 #m
 
-motor_shift: 0.004 #m
-top_leg_attachment_inward_shift: 0.004 #m
+motor_shift: 0.0026 #m, leg axis 12 mm inside the plate edge (9.4 + 2.6)
+top_leg_attachment_inward_shift: 0.012 #m, top hinge axis 12 mm inside the top plate edge
 
 leg_rotation_axis_inward_shift: 0.0094 #m, from the motor's outer edge
 leg_rotation_axis_downward_shift: 0.00975 #m, from the motor box's own top face
